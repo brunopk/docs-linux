@@ -48,6 +48,13 @@
     - Install AdGuard Home
     - Define local DNS names for all your machines (e.g. wireguard.home → **10.1.1.2**)
     - Set your router's DHCP DNS to **10.1.1.6** → all LAN devices get it automatically
+    - Configure DNS through Proxmox itself.
+         1. Open the Proxmox web interface.
+         2. Select your node.
+         3. Go to System → DNS.
+         4. Set the DNS server to 10.1.1.6.
+         5. Apply the change.
+
 7. VPN server
    
     - Create a small LXC for wg-easy and Wireguard, static IP **10.1.1.2**
@@ -92,31 +99,15 @@ To create a new VM :
 **After creating a new VM :**
 
 - **Assign static IP via Proxmox web UI.**
-- **Set DNS server**:
-    ```bash
-    echo "nameserver 10.1.1.6" > /etc/resolv.conf
-    ```
+- Register domain in AdGuard Home (10.1.1.6).
 - Since Proxmox's NoVNC console doesn't support clipboard operations, use SSH as a workaround.
 
 <br>
 
-> If you plan to access it from other VMs, LXCs, or physical machines using domain names, register it in AdGuard Home (10.1.1.6).
-
 
 ## Creating a new LXC
 
-**After creating a new LXC :**
-
-- **Assign static IP via Proxmox web UI.**
-- **Set DNS server**:
-    ```bash
-    echo "nameserver 10.1.1.6" > /etc/resolv.conf
-    ```
-
-<br>
-
-> If you plan to access it from other VMs, LXCs, or physical machines using domain names, register it in AdGuard Home (10.1.1.6).
-
+**After creating a new LXC register domains in AdGuardHome**
 
 ## External access through a public domain
 
@@ -292,12 +283,6 @@ To install and configure NPM follow these steps:
 4. Go to *Filters > DNS Rewrites > Add DNS Rewrite* in the AdGuard Home web.
 5. Map the corresponding domains to the corresponding IPs th
 
-**After creating any VM or LXC, set the DNS server**:
-
-```bash
-echo "nameserver 10.1.1.6" > /etc/resolv.conf
-```
-
 ## Home Assistant
 
 For Home Assistant, in order **to allow requests from NPM**, the following configuration must be added to the `configuration.yaml` :
@@ -432,7 +417,11 @@ and :
 sudo killall -HUP mDNSResponder
 ```
 
-If it's a Linux physical machine or VM/LXC, verify DNS server (10.1.1.6) is set in `/etc/resolv.conf`.
+If it's a Linux physical machine or VM/LXC, verify DNS server (10.1.1.6) is set in `/etc/resolv.conf`. To add the DNS server : 
+
+```bash
+echo "nameserver 10.1.1.6" > /etc/resolv.conf
+```
 
 ## Future improvements
 
