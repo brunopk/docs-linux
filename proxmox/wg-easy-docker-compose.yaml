@@ -1,4 +1,4 @@
-# Based on https://raw.githubusercontent.com/wg-easy/wg-easy/master/docker-compose.yml
+# Based on https://github.com/wg-easy/wg-easy/blob/master/docker-compose.yml
 # The web GUI will be protected through an external Nginx Proxy Manager instance 
 
 volumes:
