@@ -2,7 +2,7 @@
 
 ## Installing Docker Engine 
 
-To install Docker Engine on Debian refer to [Install Docker Engine on Debian](https://docs.docker.com/engine/install/debian/) on https://docs.docker.com/.
+To install Docker Engine on Debian refer to [Install Docker Engine on Debian](https://docs.docker.com/engine/install/debian/).
 
 ## Start Docker at boot
 
